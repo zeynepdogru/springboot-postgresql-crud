@@ -1,9 +1,14 @@
 package com.zeynepdogru.services.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.zeynepdogru.dto.StudentDto;
 import com.zeynepdogru.entities.Student;
 import com.zeynepdogru.repository.IStudentRepository;
 import com.zeynepdogru.services.IStudentService;
@@ -15,42 +20,70 @@ public class StudentServiceImpl implements IStudentService {
      private IStudentRepository studentRepository;
 	
 	@Override
-	public Student save(Student student) {
-		return studentRepository.save(student);
+	public StudentDto save(Student student) {
+		Student newStudent= studentRepository.save(student);
+		StudentDto dtoStudent =new StudentDto();
+		BeanUtils.copyProperties(newStudent, dtoStudent);
+		return dtoStudent;
 	}
 	
     @Override
-	public List<Student> getAllStudents(){
-		return studentRepository.findAll();
+	public List<StudentDto> getAllStudents(){
+    	 List <Student> studentList = studentRepository.findAll();
+    	 List <StudentDto> dtoList =new  ArrayList<>();
+    	 
+    	 for(Student student: studentList) {
+    		 StudentDto dtoStudent =new StudentDto();
+    		 BeanUtils.copyProperties(student, dtoStudent);
+    		 dtoList.add(dtoStudent);
+    	 }
+		return dtoList;
 	}
 
+
 	@Override
-	public Student getStudentById(Integer id) {
+	public StudentDto getStudentById(Integer id) {
 		Optional<Student> dbStudentOptional = studentRepository.findById(id);
-		if (!dbStudentOptional.isEmpty()) {
-			return dbStudentOptional.get();
+		StudentDto dtoStudent = new StudentDto();
+		
+		if(dbStudentOptional.isPresent()) {
+			BeanUtils.copyProperties(dbStudentOptional.get(), dtoStudent);
 		}
-		return null;
+		return dtoStudent;
 	}
 
 	@Override
 	public void deleteStudentById(Integer id) {
 		studentRepository.deleteById(id);
 	}
+	
+	@Override
+	public void deleteAllStudents() {
+		studentRepository.deleteAll();
+	}
 
 	@Override
-	public Student updateStudentById(Student student, Integer id) {
-		Student dbStudent = getStudentById(id);
-		if(dbStudent!=null) {
+	public StudentDto updateStudentById(Student student, Integer id) {
+		Optional<Student> dbStudentOptional = studentRepository.findById(id);
+		
+		if(dbStudentOptional.isPresent()) {
+			Student dbStudent = dbStudentOptional.get();
 			dbStudent.setFirstName(student.getFirstName());
 			dbStudent.setLastName(student.getLastName());
 			dbStudent.setBirthofDate(student.getBirthofDate());
 			
-			return studentRepository.save(dbStudent);
+		    Student updateStudent =  studentRepository.save(dbStudent);
+		    StudentDto dtoStudent =new StudentDto();
+			BeanUtils.copyProperties( updateStudent, dtoStudent);
+		
+			return dtoStudent;
 		}
 		return null;
 	}
+
 	
+	
+
     
     
 }

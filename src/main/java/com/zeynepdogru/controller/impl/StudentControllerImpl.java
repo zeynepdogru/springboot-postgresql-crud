@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.zeynepdogru.controller.IStudentController;
+import com.zeynepdogru.dto.StudentDto;
 import com.zeynepdogru.entities.Student;
 import com.zeynepdogru.services.IStudentService;
 
@@ -27,19 +28,19 @@ public class StudentControllerImpl implements IStudentController{
 	
 	@Override
 	@PostMapping( path = "/save")
-	public Student save(@RequestBody Student student) {
+	public StudentDto save(@RequestBody Student student) {
 		return studentService.save(student);
 	}
 
 	@Override
 	@GetMapping(path= "/list")
-	public List<Student> getAllStudents() {
+	public List<StudentDto> getAllStudents() {
 		return studentService.getAllStudents();
 	}
 
 	@Override
 	@GetMapping(path = "/list/{id}")
-	public Student getStudentById(@PathVariable Integer id) {
+	public StudentDto getStudentById(@PathVariable Integer id) {
 		return studentService.getStudentById(id);
 	}
 
@@ -47,12 +48,20 @@ public class StudentControllerImpl implements IStudentController{
 	@DeleteMapping(path="/delete/{id}")
 	public void deleteStudentById(@PathVariable Integer id) {
 		studentService.deleteStudentById(id);
-		
 	}
+	
+	@Override
+	@DeleteMapping(path="/delete/all")
+	public void deleteAllStudents() {
+		studentService.deleteAllStudents();
+		
+	}	
 
 	@Override
 	@PutMapping(path="/update/{id}")
-	public Student updateStudentById( @RequestBody Student student,@PathVariable Integer id) {
+	public StudentDto updateStudentById( @RequestBody Student student,@PathVariable Integer id) {
 		return studentService.updateStudentById(student, id);
-	}	
+	}
+
+	
 }
