@@ -3,11 +3,12 @@ package com.zeynepdogru.services;
 import java.util.List;
 
 import com.zeynepdogru.dto.StudentDto;
-import com.zeynepdogru.entities.Student;
+import com.zeynepdogru.dto.StudentDtoUI;
+
 
 public interface IStudentService {
 	
-	public StudentDto save(Student student);
+	public StudentDto save(StudentDtoUI student);
 	
 	public List <StudentDto> getAllStudents();
 	
@@ -17,6 +18,6 @@ public interface IStudentService {
 	
 	public void deleteAllStudents();
 	
-	public StudentDto updateStudentById(Student student, Integer id);
+	public StudentDto updateStudentById(StudentDtoUI student, Integer id);
 
 }

@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.zeynepdogru.dto.StudentDto;
+import com.zeynepdogru.dto.StudentDtoUI;
 import com.zeynepdogru.entities.Student;
 import com.zeynepdogru.repository.IStudentRepository;
 import com.zeynepdogru.services.IStudentService;
@@ -20,10 +21,13 @@ public class StudentServiceImpl implements IStudentService {
      private IStudentRepository studentRepository;
 	
 	@Override
-	public StudentDto save(Student student) {
-		Student newStudent= studentRepository.save(student);
+	public StudentDto save(StudentDtoUI student) {
+		Student newStudent = new Student();
+		BeanUtils.copyProperties(student, newStudent);
+		Student dbStudent = studentRepository.save(newStudent);
+		
 		StudentDto dtoStudent =new StudentDto();
-		BeanUtils.copyProperties(newStudent, dtoStudent);
+		BeanUtils.copyProperties(dbStudent, dtoStudent);
 		return dtoStudent;
 	}
 	
@@ -63,7 +67,7 @@ public class StudentServiceImpl implements IStudentService {
 	}
 
 	@Override
-	public StudentDto updateStudentById(Student student, Integer id) {
+	public StudentDto updateStudentById(StudentDtoUI student, Integer id) {
 		Optional<Student> dbStudentOptional = studentRepository.findById(id);
 		
 		if(dbStudentOptional.isPresent()) {
@@ -71,6 +75,7 @@ public class StudentServiceImpl implements IStudentService {
 			dbStudent.setFirstName(student.getFirstName());
 			dbStudent.setLastName(student.getLastName());
 			dbStudent.setBirthofDate(student.getBirthofDate());
+			
 			
 		    Student updateStudent =  studentRepository.save(dbStudent);
 		    StudentDto dtoStudent =new StudentDto();

@@ -2,13 +2,14 @@ package com.zeynepdogru.controller;
 
 import java.util.List;
 
-import com.zeynepdogru.entities.Student;
+
 import com.zeynepdogru.dto.StudentDto;
+import com.zeynepdogru.dto.StudentDtoUI;
 
 
 public interface IStudentController {
 
-	public StudentDto save(Student student);
+	public StudentDto save(StudentDtoUI student);
 	
 	public List <StudentDto> getAllStudents();
 	
@@ -18,6 +19,6 @@ public interface IStudentController {
 	
 	public void deleteAllStudents();
 	
-	public StudentDto updateStudentById( Student student,Integer id);
+	public StudentDto updateStudentById( StudentDtoUI student,Integer id);
 	
 }

@@ -14,8 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.zeynepdogru.controller.IStudentController;
 import com.zeynepdogru.dto.StudentDto;
-import com.zeynepdogru.entities.Student;
+import com.zeynepdogru.dto.StudentDtoUI;
 import com.zeynepdogru.services.IStudentService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping( path="/rest/api/student")
@@ -28,7 +30,7 @@ public class StudentControllerImpl implements IStudentController{
 	
 	@Override
 	@PostMapping( path = "/save")
-	public StudentDto save(@RequestBody Student student) {
+	public StudentDto save(@RequestBody @Valid StudentDtoUI student) {
 		return studentService.save(student);
 	}
 
@@ -59,7 +61,7 @@ public class StudentControllerImpl implements IStudentController{
 
 	@Override
 	@PutMapping(path="/update/{id}")
-	public StudentDto updateStudentById( @RequestBody Student student,@PathVariable Integer id) {
+	public StudentDto updateStudentById( @RequestBody StudentDtoUI student,@PathVariable Integer id) {
 		return studentService.updateStudentById(student, id);
 	}
 
