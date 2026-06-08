@@ -1,9 +1,10 @@
 package com.zeynepdogru.dto;
 
 import java.sql.Date;
+import java.util.List;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
+
+import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
@@ -21,10 +22,12 @@ public class StudentDtoUI {
 	@NotEmpty(message = "İsim alanı boş geçilemez")
 	private String firstName;
 	
-	@Max(value=10, message = "10 karakterden fazla olamaz")
-	@Min(value = 2, message = "2 karakterden az olamaz")
-	@NotEmpty(message = "Boş olamaz")
+	@NotBlank(message = "Soyisim boş olamaz")
+	@Size(min = 2, max = 10, message = "Soyisim 2 ile 10 karakter arasında olmalıdır")
 	private String lastName;
 	
     private Date birthofDate;
+    
+    private List<CourseDto> courses;
+    private DepartmentDto department;
 }
